@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>送迎管理（管理者）</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#f4f7fa;font-family:Arial,"Noto Sans JP",sans-serif}
+  #app{border:0;width:100%;height:100%;display:block}
+  .loading{position:fixed;inset:0;display:grid;place-items:center;color:#526574;background:#f4f7fa;transition:opacity .3s}
+  .loading.hide{opacity:0;pointer-events:none}
+  .fallback{position:fixed;right:10px;bottom:10px;z-index:9;padding:7px 12px;border:1px solid #d4dee6;border-radius:6px;background:#fff;color:#526574;font-size:12px;text-decoration:none;opacity:.85}
+  .fallback:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="loading" id="loading">読み込んでいます...</div>
+<script>
+(function(){
+  // 管理者用（Googleログイン必須）を埋め込み表示するラッパ。
+  // 未ログイン時やブラウザが第三者Cookieをブロックしている場合は表示できないため、
+  // 右下の「開けない場合」リンクから直接URLで開く。
+  var ADMIN_EXEC_URL='https://script.google.com/macros/s/AKfycbzKZXK2qFHTj6PE43uA--Wc9dqJNoOJKArEFtrF7V-Ngdd3Yq_Fl30YHRB2zjkxfhGD/exec';
+  var search=window.location.search||'';
+  var iframe=document.createElement('iframe');
+  iframe.id='app';
+  iframe.src=ADMIN_EXEC_URL+(search?search+'&':'?')+'embed=1';
+  iframe.addEventListener('load',function(){
+    var loading=document.getElementById('loading');
+    if(loading)loading.className='loading hide';
+  });
+  document.body.appendChild(iframe);
+  var fallback=document.createElement('a');
+  fallback.className='fallback';
+  fallback.href=ADMIN_EXEC_URL+search;
+  fallback.target='_blank';
+  fallback.rel='noopener';
+  fallback.textContent='画面が開けない場合はこちら（直接表示）';
+  document.body.appendChild(fallback);
+})();
+</script>
+</body>
+</html>
